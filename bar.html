@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Controls</title>
+<link rel="stylesheet" href="fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/overlay.css">
+</head>
+<body class="barbody" data-state="ready">
+<div class="bar">
+  <img class="mark" src="assets/logo.png" alt="">
+  <div class="ready">
+    <span class="label">Ready to record</span>
+    <button id="start" class="b start"><i class="fa-solid fa-circle-dot"></i><span>Start screen video</span></button>
+    <button id="cancel" class="b icon" title="Cancel"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="rec">
+    <span class="dot"></span>
+    <span id="time">00:00:00</span>
+    <button id="pause" class="b stop"><i class="fa-solid fa-stop"></i><span>Stop</span></button>
+    <button id="save" class="b save"><i class="fa-solid fa-floppy-disk"></i><span>Save</span></button>
+  </div>
+</div>
+<script src="js/bar.js"></script>
+</body>
+</html>
