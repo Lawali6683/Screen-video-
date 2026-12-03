@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' file:; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDT Screen Recorder</title>
+<link rel="stylesheet" href="fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<aside class="side">
+  <div class="brand"><img src="assets/logo.png" alt=""><span>IDT Recorder</span></div>
+  <nav class="nav">
+    <button data-view="record" class="active"><i class="fa-solid fa-video"></i><span>Record</span></button>
+    <button data-view="library"><i class="fa-solid fa-film"></i><span>My Recordings</span></button>
+    <button data-view="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+  </nav>
+  <div class="side-foot"><i class="fa-solid fa-wifi-slash"></i><span>Works 100% offline</span></div>
+</aside>
+
+<main>
+  <section id="view-record" class="view active">
+    <div id="step-start" class="step active">
+      <div class="hero">
+        <div class="logo-wrap"><img src="assets/logo.png" alt=""></div>
+        <h1>Screen Recorder</h1>
+        <p>Capture your screen, voice and camera in stunning quality. No limits, no internet.</p>
+        <button id="btn-start" class="btn-big"><i class="fa-solid fa-circle-play"></i><span>Start</span></button>
+      </div>
+    </div>
+
+    <div id="step-setup" class="step">
+      <h2>What do you want to record?</h2>
+      <p class="sub">Switch on only what you need. Everything switched on will be recorded together.</p>
+
+      <div class="toggles">
+        <label class="toggle"><i class="fa-solid fa-desktop ic"></i><div class="tx"><b>Screen</b><small>Everything happening on your display</small></div><input type="checkbox" data-key="screen"><span class="sw"></span></label>
+        <label class="toggle"><i class="fa-solid fa-volume-high ic"></i><div class="tx"><b>System Audio</b><small>Sounds playing on your computer</small></div><input type="checkbox" data-key="sysAudio"><span class="sw"></span></label>
+        <label class="toggle"><i class="fa-solid fa-microphone ic"></i><div class="tx"><b>Microphone</b><small>Your voice, boosted and cleaned</small></div><input type="checkbox" data-key="mic"><span class="sw"></span></label>
+        <label class="toggle"><i class="fa-solid fa-camera ic"></i><div class="tx"><b>Camera</b><small>Show yourself while you record</small></div><input type="checkbox" data-key="camera"><span class="sw"></span></label>
+      </div>
+
+      <div id="cam-options" class="panel hidden">
+        <div class="opt">
+          <span class="opt-name"><i class="fa-regular fa-circle"></i>Camera shape</span>
+          <div class="seg" data-key="shape">
+            <button data-value="round"><i class="fa-solid fa-circle"></i>Round</button>
+            <button data-value="square"><i class="fa-solid fa-square"></i>Square</button>
+          </div>
+        </div>
+        <div class="opt">
+          <span class="opt-name"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>Camera size</span>
+          <div class="seg" data-key="camSize">
+            <button data-value="200">Small</button>
+            <button data-value="280">Medium</button>
+            <button data-value="380">Large</button>
+          </div>
+        </div>
+        <label class="toggle slim"><i class="fa-solid fa-wand-magic-sparkles ic"></i><div class="tx"><b>Beauty filter</b><small>Brighter, smoother, glowing face</small></div><input type="checkbox" data-key="beauty"><span class="sw"></span></label>
+      </div>
+
+      <div class="actions">
+        <button id="btn-back" class="btn-ghost"><i class="fa-solid fa-arrow-left"></i>Back</button>
+        <button id="btn-next" class="btn-primary"><span>Continue</span><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-library" class="view">
+    <div class="head">
+      <div><h2>My Recordings</h2><p id="lib-count" class="sub"></p></div>
+      <button id="btn-open-folder" class="btn-ghost"><i class="fa-solid fa-folder-open"></i>Open folder</button>
+    </div>
+    <div id="lib-grid" class="grid"></div>
+    <div id="lib-empty" class="empty hidden"><i class="fa-solid fa-film"></i><b>No recordings yet</b><span>Your saved recordings will appear here.</span></div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <h2>Settings</h2>
+    <p class="sub">Tune where and how your recordings are saved.</p>
+    <div class="panel">
+      <div class="opt">
+        <span class="opt-name"><i class="fa-solid fa-folder-tree"></i>Save folder</span>
+        <div class="folder"><code id="set-folder"></code><button id="btn-folder" class="btn-ghost small"><i class="fa-solid fa-pen"></i>Change</button></div>
+      </div>
+      <div class="opt">
+        <span class="opt-name"><i class="fa-solid fa-gauge-high"></i>Frame rate</span>
+        <div class="seg" id="seg-fps">
+          <button data-value="30">30 FPS</button>
+          <button data-value="60">60 FPS</button>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-name"><i class="fa-solid fa-sliders"></i>Video quality</span>
+        <div class="seg" id="seg-quality">
+          <button data-value="standard">Standard</button>
+          <button data-value="high">High</button>
+          <button data-value="ultra">Ultra</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal-player" class="modal">
+  <div class="dialog wide">
+    <button id="player-close" class="x"><i class="fa-solid fa-xmark"></i></button>
+    <video id="player" controls></video>
+  </div>
+</div>
+
+<div id="modal-confirm" class="modal">
+  <div class="dialog">
+    <div class="warn"><i class="fa-solid fa-trash"></i></div>
+    <h3>Delete this recording?</h3>
+    <p id="confirm-text"></p>
+    <div class="actions center">
+      <button id="confirm-no" class="btn-ghost">Cancel</button>
+      <button id="confirm-yes" class="btn-danger"><i class="fa-solid fa-trash"></i>Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
