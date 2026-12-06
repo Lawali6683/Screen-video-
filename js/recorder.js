@@ -164,14 +164,14 @@ async function begin(o) {
   window.api.started();
 }
 
-window.api.on('rec:start', async (o) => {
+window.startRecording = async (o) => {
   try {
     await begin(o);
   } catch (e) {
     release();
     window.api.failed(e && e.message ? e.message : String(e));
   }
-});
+};
 
 window.api.on('rec:toggle', () => {
   if (!recorder) return;
