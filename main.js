@@ -4,6 +4,7 @@ const fs = require('fs');
 const { pathToFileURL } = require('url');
 
 app.setAppUserModelId('com.idt.screenrecorder');
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -11,7 +12,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 const preload = path.join(__dirname, 'preload.js');
-const page = (n) => path.join(__dirname, 'src', n);
+const page = (n) => path.join(__dirname, n);
 const icon = path.join(__dirname, 'assets', 'logo.png');
 
 let win = null;
@@ -182,7 +183,8 @@ function startRecording() {
   });
   rec.loadFile(page('recorder.html'));
   rec.webContents.once('did-finish-load', () => {
-    safeSend(rec, 'rec:start', { ...opts, fps: settings.fps, quality: settings.quality });
+    const payload = JSON.stringify({ ...opts, fps: settings.fps, quality: settings.quality });
+    rec.webContents.executeJavaScript(`window.startRecording(${payload})`, true).catch(() => {});
   });
 }
 
@@ -216,7 +218,7 @@ app.whenReady().then(() => {
   session.defaultSession.setDisplayMediaRequestHandler(
     async (_req, cb) => {
       try {
-        const sources = await desktopCapturer.getSources({ types: ['screen'] });
+        const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } });
         const primary = String(screen.getPrimaryDisplay().id);
         const src = sources.find((s) => s.display_id === primary) || sources[0];
         const result = { video: src };
