@@ -1,0 +1,31 @@
+{
+  "name": "idt-screen-recorder",
+  "version": "1.0.0",
+  "description": "IDT Screen Recorder",
+  "main": "main.js",
+  "author": "IDT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.idt.screenrecorder",
+    "productName": "IDT Screen Recorder",
+    "icon": "assets/logo.png",
+    "files": ["main.js", "preload.js", "*.html", "css/**/*", "js/**/*", "fontawesome/**/*", "assets/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64", "ia32"] }],
+      "icon": "assets/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
