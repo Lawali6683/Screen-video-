@@ -1,12 +1,13 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const desktop = !!window.api;
   const api = window.api || {
     on() {},
     list: async () => [],
-    getSettings: async () => ({ folder: '', fps: 30, quality: 'high' }),
+    getSettings: async () => ({ folder: 'Desktop app only', fps: 30, quality: 'high' }),
     setSettings: async () => ({}),
-    chooseFolder: async () => ({ folder: '' }),
+    chooseFolder: async () => ({ folder: 'Desktop app only' }),
     prepare: async () => true,
     openFolder() {},
     reveal() {},
@@ -28,7 +29,7 @@
     clearTimeout(toast.id);
     toast.id = setTimeout(() => {
       t.className = 'toast';
-    }, 2600);
+    }, 3600);
   }
 
   function setStep(name) {
@@ -177,6 +178,10 @@
   $('#btn-next').addEventListener('click', async () => {
     if (!(prefs.screen || prefs.sysAudio || prefs.mic || prefs.camera)) {
       toast('Switch on at least one option', 'warn');
+      return;
+    }
+    if (!desktop) {
+      toast('This is a design preview. Recording works in the Windows desktop app.', 'warn');
       return;
     }
     await api.prepare({ ...prefs });
